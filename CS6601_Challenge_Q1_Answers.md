@@ -41,31 +41,33 @@ A knight on an unbounded board has up to eight L-shaped moves from any square (e
 
 ## Q4 [1pt] — A* behaves like BFS
 
-**Answer: (a), (b), (c)**
+**Answer: (b) only**
 
-BFS priority = g (depth). Expansion order matches BFS when f is constant on each layer or strictly increases with g only:
+BFS uses a **pure FIFO queue**: all nodes at the same depth share identical priority, with **no numerical ordering** among them.
 
-- **(a) h₁:** f = g + C → same order as g  
-- **(b) h₂:** f = C → all ties broken by FIFO; children of shallower nodes are enqueued before any g+2 nodes → same as BFS  
-- **(c) h₃:** f = 3g → same order as g  
-- **(d) h₄:** f = −g → **not** BFS (deepest-first)
+| Heuristic | f(n) | Mechanism | Like BFS? |
+|-----------|------|-----------|-----------|
+| (a) h₁ = C | g + C | Priority queue ordered **numerically by g** | **No** — that is UCS |
+| **(b) h₂ = C − g** | **C** (constant) | Every node has the same f → **pure FIFO** | **Yes** |
+| (c) h₃ = 2g | 3g | Priority queue ordered **numerically by g** | **No** — that is UCS |
+| (d) h₄ = −2g | −g | Deepest-first (DFS-like) | **No** |
 
-*Simulated expansion sequences for (a)–(c) are identical to BFS on this instance.*
+On a unit-cost graph, UCS and BFS may *expand in the same depth order*, but the **mechanisms differ**: BFS is FIFO; UCS is a min-priority queue on g. Only **h₂** replicates the FIFO mechanism.
 
 ---
 
 ## Q5 [1pt] — A* behaves like Uniform-Cost Search
 
-**Answer: (a), (b), (c)**
+**Answer: (a), (c)**
 
-With unit edge costs, UCS orders by g. Same reasoning as Q4:
+UCS uses a **priority queue ordered by g(n)**.
 
-- **(a)** f = g + C  
-- **(b)** f = C with FIFO (still processes all g = 1 before g = 2)  
-- **(c)** f = 3g  
-- **(d)** f = −g → **not** UCS  
-
-*On this problem BFS and UCS have the same expansion order.*
+| Heuristic | f(n) | Mechanism | Like UCS? |
+|-----------|------|-----------|-----------|
+| **(a) h₁ = C** | g + C | Ordering by g (constant offset C cancels) | **Yes** |
+| (b) h₂ = C − g | C (constant) | Pure FIFO = BFS | **No** |
+| **(c) h₃ = 2g** | 3g | Ordering by g (strictly monotonic in g) | **Yes** |
+| (d) h₄ = −2g | −g | Prefers deeper nodes | **No** |
 
 ---
 

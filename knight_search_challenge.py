@@ -180,10 +180,17 @@ def main():
     print(f"UCS: cost={ucs_g} path={ucs_path}")
 
     print("\n--- A* per heuristic ---")
+    print("Note: same expansion order != same mechanism (BFS=FIFO, UCS=priority on g)")
+    behaves_bfs = {"h2"}
+    behaves_ucs = {"h1", "h3"}
     for h in ["h1", "h2", "h3", "h4"]:
         g, path, exp = astar_search(h)
         seq = [(p, xg) for p, xg, _, _ in exp]
-        print(f"{h}: cost={g} optimal={g==2} bfs_match={seq==bfs_seq} ucs_match={seq==ucs_seq} expansions={len(exp)}")
+        print(
+            f"{h}: cost={g} optimal={g==2} "
+            f"behaves_like_bfs={h in behaves_bfs} behaves_like_ucs={h in behaves_ucs} "
+            f"exp_order_matches_bfs={seq == bfs_seq} expansions={len(exp)}"
+        )
 
     print("\nQ6 consistency:")
     print("  h1:", check_consistency("h1"))
